@@ -1,0 +1,218 @@
+.orders-monitoring {
+  padding: 2rem;
+}
+
+.monitoring-header {
+  margin-bottom: 2rem;
+}
+
+.monitoring-header h1 {
+  font-size: 2rem;
+  color: #2d3436;
+  margin-bottom: 0.5rem;
+}
+
+.monitoring-header p {
+  color: #636e72;
+}
+
+.monitoring-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.monitoring-stats .stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.monitoring-stats .stat-card h3 {
+  font-size: 0.95rem;
+  color: #636e72;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.monitoring-stats .stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2a5298;
+  margin: 0;
+}
+
+.monitoring-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.monitoring-controls .search-input {
+  flex: 1;
+  min-width: 250px;
+  padding: 0.75rem 1rem;
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.monitoring-controls .search-input:focus {
+  outline: none;
+  border-color: #2a5298;
+}
+
+.monitoring-controls .filter-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.monitoring-controls .filter-btn {
+  padding: 0.75rem 1.5rem;
+  background: white;
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #636e72;
+  transition: all 0.2s;
+}
+
+.monitoring-controls .filter-btn:hover {
+  border-color: #2a5298;
+  color: #2a5298;
+}
+
+.monitoring-controls .filter-btn.active {
+  background: #2a5298;
+  color: white;
+  border-color: #2a5298;
+}
+
+.monitoring-table {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.monitoring-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+.monitoring-table thead {
+  background: #f5f7fa;
+}
+
+.monitoring-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #636e72;
+  border-bottom: 2px solid #ecf0f1;
+}
+
+.monitoring-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #ecf0f1;
+  color: #2d3436;
+}
+
+.monitoring-table tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.order-id {
+  font-weight: 600;
+  color: #2a5298;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.accepted {
+  background: #cfe2ff;
+  color: #084298;
+}
+
+.status-badge.preparing {
+  background: #e7d4f5;
+  color: #6f42c1;
+}
+
+.status-badge.delivering {
+  background: #cfe2ff;
+  color: #084298;
+}
+
+.status-badge.delivered {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.no-data {
+  text-align: center;
+  padding: 2rem;
+  color: #95a5a6;
+}
+
+.btn-view {
+  padding: 0.5rem 1rem;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-view:hover {
+  background: #2980b9;
+}
+
+@media (max-width: 768px) {
+  .monitoring-header {
+    margin-bottom: 1rem;
+  }
+
+  .monitoring-controls {
+    flex-direction: column;
+  }
+
+  .monitoring-controls .search-input {
+    width: 100%;
+  }
+
+  .monitoring-stats {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .monitoring-table table {
+    min-width: 600px;
+    font-size: 0.9rem;
+  }
+
+  .monitoring-table th,
+  .monitoring-table td {
+    padding: 0.75rem;
+  }
+}

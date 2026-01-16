@@ -1,0 +1,269 @@
+.restaurants-management {
+  padding: 2rem;
+}
+
+.management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.management-header h1 {
+  font-size: 2rem;
+  color: #2d3436;
+}
+
+.btn-add {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(42, 82, 152, 0.4);
+}
+
+.management-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 250px;
+  padding: 0.75rem 1rem;
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #2a5298;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.5rem;
+  background: white;
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #636e72;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #2a5298;
+  color: #2a5298;
+}
+
+.filter-btn.active {
+  background: #2a5298;
+  color: white;
+  border-color: #2a5298;
+}
+
+.management-table {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+  margin-bottom: 2rem;
+}
+
+.management-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.management-table thead {
+  background: #f5f7fa;
+}
+
+.management-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #636e72;
+  border-bottom: 2px solid #ecf0f1;
+}
+
+.management-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #ecf0f1;
+  color: #2d3436;
+}
+
+.management-table tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.restaurant-name {
+  font-weight: 600;
+  color: #2a5298;
+}
+
+.orders-count {
+  text-align: center;
+}
+
+.rating {
+  color: #f39c12;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  background: #f5f7fa;
+  border: 2px solid #ecf0f1;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.action-btn:hover {
+  transform: scale(1.1);
+  border-color: #2a5298;
+  color: #2a5298;
+}
+
+.action-btn.view {
+  color: #3498db;
+}
+
+.action-btn.edit {
+  color: #f39c12;
+}
+
+.action-btn.approve {
+  color: #27ae60;
+}
+
+.action-btn.suspend {
+  color: #e74c3c;
+}
+
+.no-data {
+  text-align: center;
+  padding: 2rem;
+  color: #95a5a6;
+}
+
+.management-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-box {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.stat-box h3 {
+  font-size: 0.95rem;
+  color: #636e72;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.stat-box p {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2a5298;
+  margin: 0;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-badge.verified {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.status-badge.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.suspended {
+  background: #f8d7da;
+  color: #842029;
+}
+
+@media (max-width: 1024px) {
+  .management-controls {
+    flex-direction: column;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .management-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .management-table table {
+    font-size: 0.9rem;
+  }
+
+  .management-table th,
+  .management-table td {
+    padding: 0.75rem;
+  }
+
+  .actions {
+    gap: 0.25rem;
+  }
+
+  .action-btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .management-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,406 @@
+.analytics {
+  padding: 2rem;
+}
+
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.analytics-header h1 {
+  font-size: 2rem;
+  color: #2d3436;
+}
+
+.header-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.period-selector {
+  padding: 0.6rem 1.2rem;
+  background: white;
+  border: 2px solid #ecf0f1;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #636e72;
+  transition: all 0.2s;
+  font-size: 0.95rem;
+}
+
+.period-selector:hover {
+  border-color: #2a5298;
+  color: #2a5298;
+}
+
+.period-selector:focus {
+  outline: none;
+  border-color: #2a5298;
+}
+
+.export-btn {
+  padding: 0.6rem 1.2rem;
+  background: #2a5298;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.export-btn:hover {
+  background: #1e3c72;
+  transform: translateY(-2px);
+}
+
+.export-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.export-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 2px solid #ecf0f1;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  min-width: 150px;
+}
+
+.export-menu.hidden {
+  display: none;
+}
+
+.export-option {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: #2d3436;
+  font-weight: 600;
+  transition: background 0.2s;
+  font-size: 0.95rem;
+}
+
+.export-option:hover {
+  background: #f5f7fa;
+}
+
+.metrics-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.metric-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.metric-card .metric-title {
+  font-size: 0.95rem;
+  color: #636e72;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.metric-card .metric-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #2a5298;
+  margin: 1rem 0;
+}
+
+.metric-card .metric-change {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.metric-change.positive {
+  color: #27ae60;
+}
+
+.metric-change.negative {
+  color: #e74c3c;
+}
+
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.chart-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.chart-card h3 {
+  font-size: 1.1rem;
+  color: #2d3436;
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+}
+
+.chart-placeholder {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #ecf0f1 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #95a5a6;
+  font-weight: 600;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  height: 250px;
+  margin-top: 1rem;
+}
+
+.chart-bar {
+  flex: 1;
+  background: linear-gradient(180deg, #2a5298 0%, #1e3c72 100%);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  min-height: 20px;
+}
+
+.chart-bar:hover {
+  opacity: 0.8;
+}
+
+.top-performers {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.performers-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #f5f7fa;
+  border-bottom: 2px solid #ecf0f1;
+  font-weight: 600;
+  color: #636e72;
+}
+
+.performer-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1.5rem;
+  align-items: center;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.performer-item:last-child {
+  border-bottom: none;
+}
+
+.performer-item:hover {
+  background: #f9f9f9;
+}
+
+.performer-rank {
+  font-weight: bold;
+  color: #2a5298;
+  font-size: 1.1rem;
+}
+
+.performer-name {
+  font-weight: 600;
+  color: #2d3436;
+}
+
+.performer-value {
+  color: #2a5298;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.stat-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stat-section h4 {
+  font-size: 1rem;
+  color: #2d3436;
+  margin: 0 0 1.5rem 0;
+  font-weight: 600;
+  border-bottom: 2px solid #2a5298;
+  padding-bottom: 0.75rem;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.stat-item:last-child {
+  border-bottom: none;
+}
+
+.stat-item-label {
+  color: #636e72;
+  font-weight: 600;
+}
+
+.stat-item-value {
+  color: #2a5298;
+  font-weight: bold;
+}
+
+.insights-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 2rem;
+}
+
+.insights-section h3 {
+  font-size: 1.1rem;
+  color: #2d3436;
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+}
+
+.insight-item {
+  padding: 1rem;
+  background: #f5f7fa;
+  border-left: 4px solid #2a5298;
+  margin-bottom: 0.75rem;
+  border-radius: 4px;
+}
+
+.insight-item:last-child {
+  margin-bottom: 0;
+}
+
+.insight-title {
+  font-weight: 600;
+  color: #2d3436;
+  margin-bottom: 0.25rem;
+}
+
+.insight-description {
+  font-size: 0.9rem;
+  color: #636e72;
+}
+
+@media (max-width: 1024px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .performers-header,
+  .performer-item {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .analytics {
+    padding: 1rem;
+  }
+
+  .analytics-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .header-controls {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .period-selector,
+  .export-btn {
+    width: 100%;
+  }
+
+  .metrics-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .metric-card {
+    padding: 1rem;
+  }
+
+  .metric-card .metric-value {
+    font-size: 2rem;
+  }
+
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-placeholder {
+    height: 250px;
+  }
+
+  .performers-header,
+  .performer-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .performer-item {
+    padding: 1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-section h4 {
+    font-size: 0.95rem;
+  }
+}
