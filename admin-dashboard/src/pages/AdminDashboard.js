@@ -1,31 +1,35 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
+import { adminService, orderMonitoringService, restaurantManagementService } from '../services/api';
 import '../styles/AdminDashboard.css';
 
 const AdminDashboard = () => {
-  const [stats, setStats] = useState({
-    totalRestaurants: 145,
-    activeRestaurants: 132,
-    totalOrders: 8234,
-    todayOrders: 234,
-    totalRevenue: 2345000,
-    todayRevenue: 45000,
-    totalUsers: 5678,
-    activeUsers: 4234,
-    totalStations: 50
-  });
+  const [stats, setStats] = useState({});
+  const [recentOrders, setRecentOrders] = useState([]);
+  const [recentRestaurants, setRecentRestaurants] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const [recentOrders, setRecentOrders] = useState([
-    { id: 1, orderId: 'ORD001', restaurant: 'Delhi Diner', amount: 450, status: 'delivered', time: '2 hours ago' },
-    { id: 2, orderId: 'ORD002', restaurant: 'Biryani House', amount: 650, status: 'delivering', time: '1 hour ago' },
-    { id: 3, orderId: 'ORD003', restaurant: 'Pizza Corner', amount: 380, status: 'accepted', time: '30 mins ago' },
-    { id: 4, orderId: 'ORD004', restaurant: 'Chai Express', amount: 220, status: 'pending', time: '15 mins ago' }
-  ]);
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
 
-  const [recentRestaurants, setRecentRestaurants] = useState([
-    { id: 1, name: 'Delhi Diner', status: 'verified', date: '2024-01-15' },
-    { id: 2, name: 'Biryani House', status: 'verified', date: '2024-01-14' },
-    { id: 3, name: 'Pizza Corner', status: 'pending', date: '2024-01-13' }
-  ]);
+  const fetchDashboardData = async () => {
+    setLoading(true);
+    try {
+      const [statsRes, ordersRes, restaurantsRes] = await Promise.all([
+        adminService.getDashboardStats(),
+        orderMonitoringService.getOrders(),
+        restaurantManagementService.getRestaurants()
+      ]);
+      if (statsRes.data) setStats(statsRes.data);
+      if (ordersRes.data) setRecentOrders(ordersRes.data.slice(0, 5));
+      if (restaurantsRes.data) setRecentRestaurants(restaurantsRes.data);
+    } catch (err) {
+      console.error('Failed to fetch dashboard data:', err);
+    }
+    setLoading(false);
+  };
+
+  if (loading) return <div className="loading">Loading dashboard...</div>;
 
   return (
     <div className="admin-dashboard">
@@ -37,46 +41,46 @@ const AdminDashboard = () => {
       {/* Stats Grid */}
       <div className="admin-stats-grid">
         <div className="admin-stat-card">
-          <div className="stat-icon restaurants">🍽️</div>
+          <div className="stat-icon restaurants">\uD83C\uDF7D\uFE0F</div>
           <div className="stat-content">
             <h3>Total Restaurants</h3>
-            <p className="stat-value">{stats.totalRestaurants}</p>
-            <p className="stat-subtext">{stats.activeRestaurants} active</p>
+            <p className="stat-value">{stats.totalRestaurants || 0}</p>
+            <p className="stat-subtext">{stats.pendingApprovals || 0} pending</p>
           </div>
         </div>
 
         <div className="admin-stat-card">
-          <div className="stat-icon orders">📦</div>
+          <div className="stat-icon orders">\uD83D\uDCE6</div>
           <div className="stat-content">
             <h3>Total Orders</h3>
-            <p className="stat-value">{stats.totalOrders}</p>
-            <p className="stat-subtext">{stats.todayOrders} today</p>
+            <p className="stat-value">{(stats.totalOrders || 0).toLocaleString()}</p>
+            <p className="stat-subtext">{stats.activeOrders || 0} active</p>
           </div>
         </div>
 
         <div className="admin-stat-card">
-          <div className="stat-icon revenue">💰</div>
+          <div className="stat-icon revenue">\uD83D\uDCB0</div>
           <div className="stat-content">
             <h3>Total Revenue</h3>
-            <p className="stat-value">₹{(stats.totalRevenue / 100000).toFixed(1)}L</p>
-            <p className="stat-subtext">₹{stats.todayRevenue} today</p>
+            <p className="stat-value">\u20B9{((stats.totalRevenue || 0) / 100000).toFixed(1)}L</p>
+            <p className="stat-subtext">Lifetime</p>
           </div>
         </div>
 
         <div className="admin-stat-card">
-          <div className="stat-icon users">👥</div>
+          <div className="stat-icon users">\uD83D\uDC65</div>
           <div className="stat-content">
             <h3>Total Users</h3>
-            <p className="stat-value">{stats.totalUsers}</p>
-            <p className="stat-subtext">{stats.activeUsers} active</p>
+            <p className="stat-value">{(stats.totalUsers || 0).toLocaleString()}</p>
+            <p className="stat-subtext">Registered</p>
           </div>
         </div>
 
         <div className="admin-stat-card">
-          <div className="stat-icon stations">🚂</div>
+          <div className="stat-icon stations">\uD83D\uDE82</div>
           <div className="stat-content">
             <h3>Railway Stations</h3>
-            <p className="stat-value">{stats.totalStations}</p>
+            <p className="stat-value">{stats.totalStations || 0}</p>
             <p className="stat-subtext">Connected</p>
           </div>
         </div>
@@ -91,26 +95,28 @@ const AdminDashboard = () => {
               <thead>
                 <tr>
                   <th>Order ID</th>
-                  <th>Restaurant</th>
+                  <th>Customer</th>
                   <th>Amount</th>
                   <th>Status</th>
                   <th>Time</th>
                 </tr>
               </thead>
               <tbody>
-                {recentOrders.map((order) => (
+                {recentOrders.length > 0 ? recentOrders.map((order) => (
                   <tr key={order.id}>
-                    <td className="order-id">#{order.orderId}</td>
-                    <td>{order.restaurant}</td>
-                    <td>₹{order.amount}</td>
+                    <td className="order-id">#{order.id?.slice(-6)}</td>
+                    <td>{order.passengerName || 'Guest'}</td>
+                    <td>\u20B9{(order.totalAmount || 0).toLocaleString()}</td>
                     <td>
-                      <span className={`status-badge ${order.status}`}>
+                      <span className={'status-badge ' + order.status}>
                         {order.status}
                       </span>
                     </td>
-                    <td>{order.time}</td>
+                    <td>{new Date(order.createdAt).toLocaleString()}</td>
                   </tr>
-                ))}
+                )) : (
+                  <tr><td colSpan="5">No orders yet</td></tr>
+                )}
               </tbody>
             </table>
           </div>
@@ -123,9 +129,9 @@ const AdminDashboard = () => {
               <div key={restaurant.id} className="restaurant-item">
                 <div className="restaurant-info">
                   <h3>{restaurant.name}</h3>
-                  <p>{restaurant.date}</p>
+                  <p>{restaurant.city} \u2022 {restaurant.joinDate || 'Recently'}</p>
                 </div>
-                <span className={`status-badge ${restaurant.status}`}>
+                <span className={'status-badge ' + restaurant.status}>
                   {restaurant.status}
                 </span>
               </div>
@@ -139,19 +145,19 @@ const AdminDashboard = () => {
         <h2>Quick Actions</h2>
         <div className="admin-actions-grid">
           <button className="admin-action-btn">
-            <span>✅</span>
+            <span>\u2705</span>
             <span>Approve Restaurants</span>
           </button>
           <button className="admin-action-btn">
-            <span>⚠️</span>
+            <span>\u26A0\uFE0F</span>
             <span>View Issues</span>
           </button>
           <button className="admin-action-btn">
-            <span>📊</span>
+            <span>\uD83D\uDCCA</span>
             <span>View Reports</span>
           </button>
           <button className="admin-action-btn">
-            <span>⚙️</span>
+            <span>\u2699\uFE0F</span>
             <span>System Settings</span>
           </button>
         </div>

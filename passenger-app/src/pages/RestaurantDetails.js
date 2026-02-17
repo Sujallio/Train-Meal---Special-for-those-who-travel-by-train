@@ -87,7 +87,7 @@ export default function RestaurantDetails() {
           <h1>{restaurant.name}</h1>
           <div className="header-meta">
             <span className="rating">⭐ {restaurant.rating || 4.5} (342 reviews)</span>
-            <span className="cuisine">{restaurant.cuisine}</span>
+            <span className="cuisine">{restaurant.cuisineType}</span>
             <span className="delivery">🚚 {restaurant.deliveryTime || 30} mins</span>
           </div>
           <p className="header-description">{restaurant.description}</p>

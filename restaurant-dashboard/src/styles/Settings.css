@@ -1,0 +1,50 @@
+﻿/* Settings.css - Restaurant Dashboard - Modern Teal Theme */
+.settings-page { padding: 2rem; background: #F1F5F9; min-height: 100vh; }
+.settings-page h1 { font-size: 2rem; color: #0F172A; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+
+.settings-grid { display: grid; grid-template-columns: 280px 1fr; gap: 2rem; max-width: 1200px; }
+
+.settings-nav { background: white; border-radius: 16px; padding: 0.75rem; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.04); height: fit-content; position: sticky; top: 80px; }
+.settings-nav-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; border: none; background: transparent; color: #64748B; cursor: pointer; border-radius: 10px; width: 100%; text-align: left; font-weight: 600; font-size: 0.95rem; transition: all 0.2s; }
+.settings-nav-item:hover { background: #F8FAFC; color: #0F172A; }
+.settings-nav-item.active { background: #F0FDFA; color: #0D9488; border-left: 3px solid #0D9488; padding-left: calc(1rem - 3px); }
+.settings-nav-item .nav-icon { font-size: 1.2rem; min-width: 24px; }
+
+.settings-content { display: flex; flex-direction: column; gap: 1.5rem; }
+.settings-section { background: white; border-radius: 16px; padding: 1.5rem; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.settings-section h2 { font-size: 1.15rem; color: #0F172A; font-weight: 700; margin-bottom: 0.25rem; }
+.settings-section .section-desc { color: #64748B; font-size: 0.9rem; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid #F1F5F9; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+.form-group label { font-weight: 600; color: #334155; font-size: 0.9rem; }
+.form-group input, .form-group select, .form-group textarea { padding: 0.75rem 1rem; border: 2px solid #E2E8F0; border-radius: 10px; font-size: 0.95rem; transition: all 0.2s; font-family: inherit; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #0D9488; box-shadow: 0 0 0 3px rgba(13,148,136,0.12); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group .hint { color: #94A3B8; font-size: 0.8rem; margin-top: 0.25rem; }
+
+.toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #F1F5F9; }
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-weight: 600; color: #334155; }
+.toggle-desc { color: #94A3B8; font-size: 0.85rem; margin-top: 0.15rem; }
+.toggle { width: 48px; height: 26px; border-radius: 13px; background: #E2E8F0; position: relative; cursor: pointer; transition: all 0.3s; border: none; flex-shrink: 0; }
+.toggle.active { background: #0D9488; }
+.toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: white; transition: all 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.toggle.active::after { left: 25px; }
+
+.hours-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 0.75rem; align-items: center; }
+.day-label { font-weight: 600; color: #334155; min-width: 80px; }
+.time-input { padding: 0.5rem 0.75rem; border: 2px solid #E2E8F0; border-radius: 8px; font-size: 0.9rem; transition: border-color 0.2s; }
+.time-input:focus { outline: none; border-color: #0D9488; }
+
+.btn-save-settings { padding: 0.85rem 2rem; background: #0D9488; color: white; border: none; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
+.btn-save-settings:hover { background: #0F766E; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,148,136,0.3); }
+
+.danger-section { background: #FEF2F2; border: 1px solid #FECACA; border-radius: 16px; padding: 1.5rem; }
+.danger-section h2 { color: #991B1B; }
+.danger-section .section-desc { color: #7F1D1D; border-color: #FECACA; }
+.btn-danger { padding: 0.75rem 1.5rem; background: #EF4444; color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-danger:hover { background: #DC2626; }
+
+@media (max-width: 1024px) { .settings-grid { grid-template-columns: 1fr; } .settings-nav { position: static; display: flex; flex-wrap: wrap; gap: 0.25rem; } }
+@media (max-width: 768px) { .settings-page { padding: 1rem; } .settings-page h1 { font-size: 1.5rem; } .form-row { grid-template-columns: 1fr; } }

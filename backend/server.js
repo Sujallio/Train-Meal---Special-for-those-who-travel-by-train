@@ -23,7 +23,7 @@ app.use(helmet()); // Set security HTTP headers
 const corsOptions = {
   origin: process.env.NODE_ENV === 'production' 
     ? [process.env.CLIENT_URL, process.env.MOBILE_APP_URL]
-    : '*',
+    : ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:3002', 'http://localhost:3003'],
   credentials: true,
   optionsSuccessStatus: 200
 };
@@ -41,11 +41,10 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 // ============================================================
-// Database Connection (To be implemented)
+// Database Connection
 // ============================================================
-// Uncomment after database setup
-// const connectDB = require('./src/config/database');
-// connectDB();
+const connectDB = require('./src/config/database');
+connectDB();
 
 // ============================================================
 // API Routes (To be implemented)
@@ -78,7 +77,9 @@ app.get('/', (req, res) => {
       menu: '/api/v1/menu',
       orders: '/api/v1/orders',
       stations: '/api/v1/stations',
-      admin: '/api/v1/admin'
+      admin: '/api/v1/admin',
+      users: '/api/v1/users',
+      earnings: '/api/v1/earnings'
     }
   });
 });
@@ -90,6 +91,8 @@ app.use('/api/v1/menu', require('./src/routes/menu'));
 app.use('/api/v1/orders', require('./src/routes/orders'));
 app.use('/api/v1/stations', require('./src/routes/stations'));
 app.use('/api/v1/admin', require('./src/routes/admin'));
+app.use('/api/v1/users', require('./src/routes/users'));
+app.use('/api/v1/earnings', require('./src/routes/earnings'));
 
 // ============================================================
 // Error Handling Middleware (To be implemented)

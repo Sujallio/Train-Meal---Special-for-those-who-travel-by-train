@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { authService } from '../services/api';
 import '../styles/PassengerLogin.css';
 
-export default function PassengerLogin() {
+export default function PassengerLogin({ onLogin }) {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [loading, setLoading] = useState(false);
@@ -37,6 +37,7 @@ export default function PassengerLogin() {
         localStorage.setItem('passengerToken', response.token);
         localStorage.setItem('passengerUser', JSON.stringify(response.user));
         console.log('Login successful, redirecting to home...');
+        if (onLogin) onLogin(response.token);
         navigate('/home');
       } else {
         setError(response?.message || 'Login failed - Invalid response');
@@ -116,9 +117,22 @@ export default function PassengerLogin() {
           <button
             type="button"
             className="demo-btn"
-            onClick={() => {
-              handleDemoLogin('passenger@trainmeal.com', 'passenger123');
-              setTimeout(() => handleLogin({ preventDefault: () => {} }), 100);
+            onClick={async () => {
+              setFormData({ email: 'passenger@trainmeal.com', password: 'passenger123' });
+              setLoading(true);
+              try {
+                const response = await authService.login('passenger@trainmeal.com', 'passenger123');
+                if (response.status === 'success' && response.token) {
+                  localStorage.setItem('passengerToken', response.token);
+                  localStorage.setItem('passengerUser', JSON.stringify(response.user));
+                  if (onLogin) onLogin(response.token);
+                  navigate('/home');
+                }
+              } catch (err) {
+                setError(err.message || 'Demo login failed');
+              } finally {
+                setLoading(false);
+              }
             }}
           >
             <span className="demo-email">passenger@trainmeal.com</span>

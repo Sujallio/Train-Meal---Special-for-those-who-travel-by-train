@@ -128,7 +128,7 @@ export default function Cart() {
           boardingStation: formData.boardingStation
         },
         specialInstructions: formData.deliveryInstructions,
-        amount: totals.total,
+        totalAmount: totals.total,
         paymentMethod: formData.paymentMethod,
         discountApplied: discount,
         passengerId: user.id

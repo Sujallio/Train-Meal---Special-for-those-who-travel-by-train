@@ -8,12 +8,14 @@ const {
   getStations,
   getStationById,
   createStation,
-  updateStation
+  updateStation,
+  getStationRestaurants
 } = require('../controllers/stationController');
 
 router.get('/', getStations);
 router.post('/', createStation);
 router.get('/:id', getStationById);
 router.put('/:id', updateStation);
+router.get('/:id/restaurants', getStationRestaurants);
 
 module.exports = router;

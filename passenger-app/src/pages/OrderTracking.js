@@ -147,7 +147,7 @@ export default function OrderTracking() {
 
           <div className="detail-card">
             <h4>Restaurant</h4>
-            <p className="detail-value">{order.restaurant}</p>
+            <p className="detail-value">{order.restaurantName}</p>
           </div>
 
           <div className="detail-card">
@@ -173,11 +173,11 @@ export default function OrderTracking() {
             <div className="summary-breakdown">
               <div className="summary-item">
                 <span>Subtotal</span>
-                <span>₹{order.subtotal || (order.amount - 50 - Math.round((order.amount - 50) * 0.05))}</span>
+                <span>₹{order.subtotal || (order.totalAmount - 50 - Math.round((order.totalAmount - 50) * 0.05))}</span>
               </div>
               <div className="summary-item">
                 <span>Tax</span>
-                <span>₹{Math.round((order.amount - 50) * 0.05)}</span>
+                <span>₹{Math.round((order.totalAmount - 50) * 0.05)}</span>
               </div>
               <div className="summary-item">
                 <span>Delivery Fee</span>
@@ -185,7 +185,7 @@ export default function OrderTracking() {
               </div>
               <div className="summary-item total">
                 <span>Total Amount</span>
-                <span>₹{order.amount}</span>
+                <span>₹{order.totalAmount}</span>
               </div>
             </div>
           </div>
@@ -220,7 +220,13 @@ export default function OrderTracking() {
         {['pending', 'accepted', 'preparing', 'ready'].includes(order.status) && (
           <>
             <button className="btn btn-secondary">📞 Support</button>
-            <button className="btn btn-danger">Cancel Order</button>
+            <button className="btn btn-danger" onClick={async () => {
+              try {
+                await orderService.cancel(order.id);
+                const res = await orderService.getById(id);
+                setOrder(res.data);
+              } catch (err) { console.error('Cancel failed:', err); }
+            }}>Cancel Order</button>
           </>
         )}
       </div>

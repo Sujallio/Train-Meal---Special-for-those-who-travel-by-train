@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { restaurantService } from '../services/api';
+import { restaurantService, orderService } from '../services/api';
 import '../styles/PassengerHome.css';
 
 export default function PassengerHome() {
@@ -20,18 +20,20 @@ export default function PassengerHome() {
         const restaurantRes = await restaurantService.getAll();
         setRestaurants(restaurantRes.data || []);
 
-        // Mock data for active orders (in real app, fetch from API)
-        setActiveOrders([
-          { id: '1001', restaurant: 'Taj Express', status: 'preparing', eta: '15 mins', amount: 520 },
-          { id: '1002', restaurant: 'Burger Station', status: 'ready', eta: 'Ready for pickup', amount: 350 }
-        ]);
-
-        // Mock stats
-        setStats({
-          totalOrders: 47,
-          savedAmount: 1250,
-          loyaltyPoints: 2340
-        });
+        // Fetch active orders for this passenger
+        try {
+          const ordersRes = await orderService.getByPassenger(user.id);
+          const allOrders = ordersRes.data || [];
+          const active = allOrders.filter(o => ['pending', 'accepted', 'preparing', 'ready'].includes(o.status));
+          setActiveOrders(active);
+          setStats({
+            totalOrders: allOrders.length,
+            savedAmount: Math.round(allOrders.reduce((s, o) => s + (o.totalAmount || 0), 0) * 0.1),
+            loyaltyPoints: allOrders.length * 50
+          });
+        } catch (e) {
+          console.error('Failed to fetch orders:', e);
+        }
       } catch (err) {
         setError('Failed to load restaurants');
         console.error(err);
@@ -93,16 +95,16 @@ export default function PassengerHome() {
               <div key={order.id} className="order-card-home">
                 <div className="order-card-header">
                   <div>
-                    <div className="order-restaurant">{order.restaurant}</div>
-                    <div className="order-id-small">Order #{order.id}</div>
+                  <div className="order-restaurant">{order.restaurantName}</div>
+                  <div className="order-id-small">Order #{order.id?.slice(-6)}</div>
                   </div>
                   <span className={`order-status-badge ${order.status}`}>
                     {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
                   </span>
                 </div>
                 <div className="order-card-body">
-                  <div className="order-eta">⏱️ {order.eta}</div>
-                  <div className="order-amount">₹{order.amount}</div>
+                  <div className="order-eta">⏱️ {order.status}</div>
+                  <div className="order-amount">₹{order.totalAmount}</div>
                 </div>
                 <button
                   className="btn btn-small"
@@ -145,7 +147,7 @@ export default function PassengerHome() {
               <div className="preview-image">🍽️</div>
               <div className="preview-info">
                 <div className="preview-name">{restaurant.name}</div>
-                <div className="preview-cuisine">{restaurant.cuisine}</div>
+                <div className="preview-cuisine">{restaurant.cuisineType}</div>
                 <div className="preview-rating">⭐ {restaurant.rating || 4.5}</div>
               </div>
             </div>

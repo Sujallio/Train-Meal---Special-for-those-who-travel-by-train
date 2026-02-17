@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { authService } from '../services/api';
+import { userService } from '../services/api';
 import '../styles/Profile.css';
 
 export default function Profile() {
@@ -42,7 +42,8 @@ export default function Profile() {
     setSuccess('');
 
     try {
-      // In a real app, this would call an API endpoint
+      // Call API to update profile
+      await userService.updateProfile(formData);
       const updatedUser = { ...user, ...formData };
       localStorage.setItem('passengerUser', JSON.stringify(updatedUser));
       setUser(updatedUser);

@@ -3,6 +3,8 @@
  * Handles railway station management
  */
 
+const { restaurants } = require('./restaurantController');
+
 // Demo data
 let stations = [
   {
@@ -30,10 +32,26 @@ let stations = [
 ];
 
 const getStations = (req, res) => {
+  const { search, city } = req.query;
+  let filtered = [...stations];
+
+  if (search) {
+    const term = search.toLowerCase();
+    filtered = filtered.filter(s =>
+      s.name.toLowerCase().includes(term) ||
+      s.code.toLowerCase().includes(term) ||
+      s.city.toLowerCase().includes(term)
+    );
+  }
+
+  if (city) {
+    filtered = filtered.filter(s => s.city.toLowerCase() === city.toLowerCase());
+  }
+
   res.status(200).json({
     status: 'success',
-    total: stations.length,
-    data: stations
+    total: filtered.length,
+    data: filtered
   });
 };
 
@@ -111,9 +129,21 @@ const updateStation = (req, res) => {
   });
 };
 
+const getStationRestaurants = (req, res) => {
+  const { id } = req.params;
+  const stationRestaurants = restaurants.filter(r => r.stationId === id && r.isActive);
+  
+  res.status(200).json({
+    status: 'success',
+    total: stationRestaurants.length,
+    data: stationRestaurants
+  });
+};
+
 module.exports = {
   getStations,
   getStationById,
   createStation,
-  updateStation
+  updateStation,
+  getStationRestaurants
 };

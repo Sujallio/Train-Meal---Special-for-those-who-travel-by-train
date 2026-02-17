@@ -42,7 +42,7 @@ export default function OrderHistory() {
     } else if (sort === 'oldest') {
       filtered.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
     } else if (sort === 'amount-high') {
-      filtered.sort((a, b) => b.amount - a.amount);
+      filtered.sort((a, b) => b.totalAmount - a.totalAmount);
     }
 
     setFilteredOrders(filtered);
@@ -184,7 +184,7 @@ export default function OrderHistory() {
                     </div>
                     <div className="order-restaurant">
                       <span className="label">Restaurant</span>
-                      <span className="value">{order.restaurant}</span>
+                      <span className="value">{order.restaurantName}</span>
                     </div>
                     <div className="order-date">
                       <span className="label">Ordered</span>
@@ -218,7 +218,7 @@ export default function OrderHistory() {
                     </div>
 
                     <div className="order-amount">
-                      <span className="amount">₹{order.amount}</span>
+                      <span className="amount">₹{order.totalAmount}</span>
                     </div>
 
                     <button className="order-action-btn">

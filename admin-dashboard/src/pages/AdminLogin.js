@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { authService } from '../services/api';
 import '../styles/AdminLogin.css';
 
 const AdminLogin = () => {
@@ -25,21 +26,15 @@ const AdminLogin = () => {
     setLoading(true);
 
     try {
-      // Demo login - in production this would call an API
-      if (formData.email === 'admin@trainmeal.com' && formData.password === 'admin123') {
-        localStorage.setItem('adminToken', 'demo-token-' + Date.now());
-        localStorage.setItem('adminUser', JSON.stringify({
-          id: '1',
-          name: 'Admin User',
-          email: formData.email,
-          role: 'super_admin'
-        }));
+      const response = await authService.login(formData.email, formData.password);
+      if (response.token && response.user) {
         navigate('/dashboard');
+        window.location.reload();
       } else {
-        setError('Invalid email or password');
+        setError(response?.message || 'Login failed');
       }
     } catch (err) {
-      setError('Login failed. Please try again.');
+      setError(err?.message || 'Login failed. Please try again.');
     }
 
     setLoading(false);

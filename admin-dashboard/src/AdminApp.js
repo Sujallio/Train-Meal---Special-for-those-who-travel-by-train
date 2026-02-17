@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { authService } from './services/api';
 import AdminLayout from './components/AdminLayout';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
@@ -11,7 +12,24 @@ import Analytics from './pages/Analytics';
 import './AdminApp.css';
 
 function AdminApp() {
-  const isAdminAuthenticated = !!localStorage.getItem('adminToken');
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(!!localStorage.getItem('adminToken'));
+
+  useEffect(() => {
+    // Auto-login with demo admin
+    const autoLogin = async () => {
+      if (!isAdminAuthenticated) {
+        try {
+          const response = await authService.login('admin@trainmeal.com', 'admin123');
+          if (response.token && response.user) {
+            setIsAdminAuthenticated(true);
+          }
+        } catch (err) {
+          console.error('Auto-login failed:', err);
+        }
+      }
+    };
+    autoLogin();
+  }, [isAdminAuthenticated]);
 
   return (
     <BrowserRouter>

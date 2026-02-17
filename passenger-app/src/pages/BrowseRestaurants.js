@@ -45,14 +45,14 @@ export default function BrowseRestaurants() {
     if (searchTerm) {
       results = results.filter(r =>
         r.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        r.cuisine.toLowerCase().includes(searchTerm.toLowerCase())
+        (r.cuisineType || '').toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
     // Filter by cuisine
     if (selectedCuisine && selectedCuisine !== 'All') {
       results = results.filter(r =>
-        r.cuisine.toLowerCase().includes(selectedCuisine.toLowerCase())
+        (r.cuisineType || '').toLowerCase().includes(selectedCuisine.toLowerCase())
       );
     }
 
@@ -159,7 +159,7 @@ export default function BrowseRestaurants() {
                 <h3 className="restaurant-name">{restaurant.name}</h3>
 
                 <div className="restaurant-meta">
-                  <span className="cuisine-badge">{restaurant.cuisine}</span>
+                  <span className="cuisine-badge">{restaurant.cuisineType}</span>
                   <span className="rating-badge">⭐ {restaurant.rating || 4.5}</span>
                 </div>
 

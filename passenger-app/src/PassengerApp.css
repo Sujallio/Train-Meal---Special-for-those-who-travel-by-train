@@ -1,446 +1,149 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+﻿/* ===== TRAINMEAL PASSENGER APP - Modern Theme ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-html, body, #root {
-  height: 100%;
-  width: 100%;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root { height: 100%; width: 100%; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #f5f5f5;
+  background: #F1F5F9;
+  color: #1E293B;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
-}
+code { font-family: source-code-pro, Menlo, Monaco, Consolas, monospace; }
 
-/* Global Styles */
-.passenger-container {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  background: #f5f5f5;
-}
+.passenger-container { display: flex; flex-direction: column; min-height: 100vh; background: #F1F5F9; }
 
+/* === Header === */
 .passenger-header {
-  background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+  background: #0F172A;
   color: white;
-  padding: 1rem;
+  padding: 0 2rem;
+  height: 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
   position: sticky;
   top: 0;
   z-index: 100;
+  backdrop-filter: blur(12px);
 }
-
 .passenger-header h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0;
+  font-size: 1.4rem; font-weight: 800; margin: 0; letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #14B8A6, #F59E0B);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
 }
-
-.passenger-nav {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
+.passenger-nav { display: flex; gap: 0.25rem; align-items: center; }
 .nav-link {
-  color: white;
-  text-decoration: none;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  transition: background 0.2s;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 0.95rem;
+  color: #CBD5E1; text-decoration: none; padding: 0.5rem 1rem; border-radius: 8px;
+  transition: all 0.2s; font-weight: 600; cursor: pointer; font-size: 0.9rem; border: none; background: none;
 }
+.nav-link:hover { background: rgba(255,255,255,0.08); color: white; }
+.nav-link.logout { background: rgba(239,68,68,0.12); color: #FCA5A5; margin-left: 0.5rem; }
+.nav-link.logout:hover { background: rgba(239,68,68,0.25); color: #FEE2E2; }
 
-.nav-link:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
+.passenger-content { flex: 1; padding: 2rem; max-width: 1280px; margin: 0 auto; width: 100%; }
 
-.nav-link.logout {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.nav-link.logout:hover {
-  background: rgba(255, 255, 255, 0.4);
-}
-
-.passenger-content {
-  flex: 1;
-  padding: 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-/* Cards */
+/* === Cards === */
 .card {
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
+  background: white; border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid #E2E8F0;
+  transition: box-shadow 0.2s;
 }
+.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.card-title { font-size: 1.5rem; color: #0F172A; margin-bottom: 1rem; font-weight: 700; letter-spacing: -0.02em; }
+.card-subtitle { font-size: 0.95rem; color: #64748B; margin-bottom: 1.5rem; }
 
-.card-title {
-  font-size: 1.5rem;
-  color: #2d3436;
-  margin-bottom: 1rem;
-  font-weight: 700;
-}
-
-.card-subtitle {
-  font-size: 0.95rem;
-  color: #636e72;
-  margin-bottom: 1.5rem;
-}
-
-/* Buttons */
+/* === Buttons === */
 .btn {
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-size: 1rem;
+  padding: 0.75rem 1.5rem; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-size: 0.95rem; font-family: inherit;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
 }
-
 .btn-primary {
-  background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
-  color: white;
+  background: linear-gradient(135deg, #0D9488, #0F766E); color: white;
+  box-shadow: 0 2px 8px rgba(13,148,136,0.3);
 }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13,148,136,0.4); }
+.btn-secondary { background: #F1F5F9; color: #1E293B; border: 1px solid #E2E8F0; }
+.btn-secondary:hover { background: #E2E8F0; }
+.btn-success { background: linear-gradient(135deg, #059669, #047857); color: white; }
+.btn-danger { background: linear-gradient(135deg, #DC2626, #B91C1C); color: white; }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+/* === Forms === */
+.form-group { margin-bottom: 1.25rem; }
+.form-label { display: block; font-weight: 600; color: #334155; margin-bottom: 0.5rem; font-size: 0.9rem; }
+.form-input, .form-select {
+  width: 100%; padding: 0.75rem 1rem; border: 2px solid #E2E8F0; border-radius: 10px;
+  font-size: 0.95rem; transition: all 0.2s; font-family: inherit; background: white; color: #1E293B;
 }
+.form-input:focus, .form-select:focus { outline: none; border-color: #0D9488; box-shadow: 0 0 0 3px rgba(13,148,136,0.12); }
+.form-input::placeholder { color: #94A3B8; }
 
-.btn-secondary {
-  background: #ecf0f1;
-  color: #2d3436;
-}
+/* === Grids === */
+.grid { display: grid; gap: 1.5rem; }
+.grid-2 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 
-.btn-secondary:hover {
-  background: #bdc3c7;
-}
-
-.btn-success {
-  background: #27ae60;
-  color: white;
-}
-
-.btn-danger {
-  background: #e74c3c;
-  color: white;
-}
-
-/* Forms */
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
-.form-label {
-  display: block;
-  font-weight: 600;
-  color: #2d3436;
-  margin-bottom: 0.5rem;
-  font-size: 0.95rem;
-}
-
-.form-input,
-.form-select {
-  width: 100%;
-  padding: 0.75rem;
-  border: 2px solid #ecf0f1;
-  border-radius: 6px;
-  font-size: 1rem;
-  transition: border-color 0.2s;
-  font-family: inherit;
-}
-
-.form-input:focus,
-.form-select:focus {
-  outline: none;
-  border-color: #FF6B35;
-  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
-}
-
-/* Grid Layouts */
-.grid {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.grid-2 {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-}
-
-.grid-3 {
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-}
-
-/* Restaurant Cards */
+/* === Restaurant Cards === */
 .restaurant-card {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
-  cursor: pointer;
+  background: white; border-radius: 16px; overflow: hidden; border: 1px solid #E2E8F0;
+  transition: all 0.25s ease; cursor: pointer;
 }
-
-.restaurant-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-}
-
+.restaurant-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); border-color: #0D9488; }
 .restaurant-image {
-  width: 100%;
-  height: 200px;
-  background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 3rem;
+  width: 100%; height: 200px;
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0D9488 100%);
+  display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;
 }
+.restaurant-info { padding: 1.25rem; }
+.restaurant-name { font-size: 1.1rem; font-weight: 700; color: #0F172A; margin-bottom: 0.5rem; }
+.restaurant-details { font-size: 0.9rem; color: #64748B; display: flex; gap: 1rem; margin-bottom: 0.75rem; }
+.restaurant-rating { color: #F59E0B; font-weight: 700; }
 
-.restaurant-info {
-  padding: 1rem;
-}
+/* === Order Items === */
+.order-item { background: white; padding: 1.25rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid #E2E8F0; border-left: 4px solid #0D9488; }
+.order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.order-id { font-weight: 700; color: #0F172A; }
+.order-status { display: inline-block; padding: 0.35rem 0.85rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: capitalize; }
+.order-status.pending { background: #FEF3C7; color: #92400E; }
+.order-status.accepted { background: #DBEAFE; color: #1E40AF; }
+.order-status.preparing { background: #E0E7FF; color: #3730A3; }
+.order-status.ready { background: #D1FAE5; color: #065F46; }
+.order-status.in-delivery { background: #FEF3C7; color: #92400E; }
+.order-status.delivered { background: #D1FAE5; color: #065F46; }
+.order-details { font-size: 0.9rem; color: #64748B; }
+.order-price { font-weight: 700; color: #0D9488; font-size: 1.1rem; }
 
-.restaurant-name {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #2d3436;
-  margin-bottom: 0.5rem;
-}
+/* === Cart === */
+.cart-item { background: white; padding: 1rem; border-radius: 12px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid #E2E8F0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-weight: 600; color: #0F172A; margin-bottom: 0.25rem; }
+.cart-item-price { color: #0D9488; font-weight: 600; }
+.cart-item-quantity { display: flex; align-items: center; gap: 0.5rem; }
+.qty-btn { width: 32px; height: 32px; border: 2px solid #E2E8F0; background: white; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.2s; color: #0D9488; }
+.qty-btn:hover { border-color: #0D9488; background: #F0FDFA; }
+.cart-summary { background: white; padding: 1.5rem; border-radius: 16px; position: sticky; top: 80px; border: 1px solid #E2E8F0; }
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #F1F5F9; }
+.summary-row.total { font-weight: 700; font-size: 1.2rem; color: #0D9488; border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 
-.restaurant-details {
-  font-size: 0.9rem;
-  color: #636e72;
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-}
+/* === Animations === */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.3s ease-in-out; }
 
-.restaurant-rating {
-  color: #f39c12;
-  font-weight: 600;
-}
-
-/* Order Items */
-.order-item {
-  background: white;
-  padding: 1rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  border-left: 4px solid #FF6B35;
-}
-
-.order-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.75rem;
-}
-
-.order-id {
-  font-weight: 700;
-  color: #2d3436;
-}
-
-.order-status {
-  display: inline-block;
-  padding: 0.35rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-
-.order-status.pending {
-  background: #fff3cd;
-  color: #856404;
-}
-
-.order-status.accepted {
-  background: #cfe2ff;
-  color: #084298;
-}
-
-.order-status.preparing {
-  background: #e2e3e5;
-  color: #383d41;
-}
-
-.order-status.ready {
-  background: #d1e7dd;
-  color: #0f5132;
-}
-
-.order-status.in-delivery {
-  background: #fff3cd;
-  color: #856404;
-}
-
-.order-status.delivered {
-  background: #d1e7dd;
-  color: #0f5132;
-}
-
-.order-details {
-  font-size: 0.9rem;
-  color: #636e72;
-}
-
-.order-price {
-  font-weight: 700;
-  color: #FF6B35;
-  font-size: 1.1rem;
-}
-
-/* Cart */
-.cart-item {
-  background: white;
-  padding: 1rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #ecf0f1;
-}
-
-.cart-item-info {
-  flex: 1;
-}
-
-.cart-item-name {
-  font-weight: 600;
-  color: #2d3436;
-  margin-bottom: 0.25rem;
-}
-
-.cart-item-price {
-  color: #FF6B35;
-  font-weight: 600;
-}
-
-.cart-item-quantity {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.qty-btn {
-  width: 30px;
-  height: 30px;
-  border: 1px solid #ecf0f1;
-  background: white;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.qty-btn:hover {
-  border-color: #FF6B35;
-  color: #FF6B35;
-}
-
-.cart-summary {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 10px;
-  position: sticky;
-  top: 80px;
-}
-
-.summary-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #ecf0f1;
-}
-
-.summary-row.total {
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: #FF6B35;
-  border-bottom: none;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-in {
-  animation: fadeIn 0.3s ease-in-out;
-}
-
-/* Responsive */
+/* === Responsive === */
 @media (max-width: 768px) {
-  .passenger-header {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .passenger-header h1 {
-    font-size: 1.2rem;
-  }
-
-  .passenger-nav {
-    width: 100%;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .nav-link {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.9rem;
-  }
-
-  .passenger-content {
-    padding: 1rem;
-  }
-
-  .grid-2,
-  .grid-3 {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    padding: 1rem;
-  }
-
-  .btn {
-    width: 100%;
-    padding: 0.75rem;
-  }
+  .passenger-header { flex-direction: column; height: auto; padding: 1rem; gap: 0.75rem; }
+  .passenger-header h1 { font-size: 1.2rem; }
+  .passenger-nav { width: 100%; gap: 0.25rem; flex-wrap: wrap; justify-content: center; }
+  .nav-link { padding: 0.4rem 0.75rem; font-size: 0.85rem; }
+  .passenger-content { padding: 1rem; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .card { padding: 1rem; }
+  .btn { width: 100%; padding: 0.75rem; }
 }

@@ -1,32 +1,48 @@
-import React, { useState } from 'react';
+﻿import React, { useState, useEffect } from 'react';
+import { orderMonitoringService } from '../services/api';
 import '../styles/OrdersMonitoring.css';
 
 const OrdersMonitoring = () => {
-  const [orders, setOrders] = useState([
-    { id: 1, orderId: 'ORD001', restaurant: 'Delhi Diner', passenger: 'John Doe', train: '12345', amount: 450, status: 'delivered', date: '2024-01-20 10:30' },
-    { id: 2, orderId: 'ORD002', restaurant: 'Biryani House', passenger: 'Jane Smith', train: '12346', amount: 650, status: 'delivering', date: '2024-01-20 11:00' },
-    { id: 3, orderId: 'ORD003', restaurant: 'Pizza Corner', passenger: 'Mike Wilson', train: '12347', amount: 380, status: 'preparing', date: '2024-01-20 11:15' },
-    { id: 4, orderId: 'ORD004', restaurant: 'Chai Express', passenger: 'Sarah Brown', train: '12348', amount: 220, status: 'pending', date: '2024-01-20 11:30' },
-    { id: 5, orderId: 'ORD005', restaurant: 'Tandoori Kitchen', passenger: 'Robert Lee', train: '12349', amount: 520, status: 'accepted', date: '2024-01-20 11:45' }
-  ]);
-
+  const [orders, setOrders] = useState([]);
   const [statusFilter, setStatusFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchOrders();
+  }, [statusFilter]);
+
+  const fetchOrders = async () => {
+    setLoading(true);
+    try {
+      const status = statusFilter !== 'all' ? statusFilter : null;
+      const response = await orderMonitoringService.getOrders(status, searchTerm);
+      setOrders(response.data || []);
+    } catch (err) {
+      console.error('Failed to fetch orders:', err);
+    }
+    setLoading(false);
+  };
+
+  const handleSearch = () => {
+    fetchOrders();
+  };
 
   const filteredOrders = orders.filter(o => {
-    const statusMatch = statusFilter === 'all' || o.status === statusFilter;
-    const searchMatch = o.orderId.includes(searchTerm) || 
-                       o.restaurant.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                       o.passenger.toLowerCase().includes(searchTerm.toLowerCase());
-    return statusMatch && searchMatch;
+    if (!searchTerm) return true;
+    const term = searchTerm.toLowerCase();
+    return o.id?.toLowerCase().includes(term) ||
+           o.restaurantName?.toLowerCase().includes(term) ||
+           o.passengerName?.toLowerCase().includes(term) ||
+           o.trainNumber?.toLowerCase().includes(term);
   });
 
   const stats = {
     total: orders.length,
     delivered: orders.filter(o => o.status === 'delivered').length,
-    delivering: orders.filter(o => o.status === 'delivering').length,
+    preparing: orders.filter(o => o.status === 'preparing' || o.status === 'accepted').length,
     pending: orders.filter(o => o.status === 'pending').length,
-    totalRevenue: orders.reduce((sum, o) => sum + o.amount, 0)
+    totalRevenue: orders.reduce((sum, o) => sum + (o.totalAmount || 0), 0)
   };
 
   return (
@@ -47,8 +63,8 @@ const OrdersMonitoring = () => {
           <p className="stat-value">{stats.delivered}</p>
         </div>
         <div className="stat-card">
-          <h3>In Transit</h3>
-          <p className="stat-value">{stats.delivering}</p>
+          <h3>Active</h3>
+          <p className="stat-value">{stats.preparing}</p>
         </div>
         <div className="stat-card">
           <h3>Pending</h3>
@@ -56,7 +72,7 @@ const OrdersMonitoring = () => {
         </div>
         <div className="stat-card">
           <h3>Total Revenue</h3>
-          <p className="stat-value">₹{stats.totalRevenue}</p>
+          <p className="stat-value">\u20B9{stats.totalRevenue.toLocaleString()}</p>
         </div>
       </div>
 
@@ -67,91 +83,65 @@ const OrdersMonitoring = () => {
           placeholder="Search orders..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           className="search-input"
         />
 
         <div className="filter-buttons">
-          <button 
-            className={`filter-btn ${statusFilter === 'all' ? 'active' : ''}`}
-            onClick={() => setStatusFilter('all')}
-          >
-            All
-          </button>
-          <button 
-            className={`filter-btn ${statusFilter === 'pending' ? 'active' : ''}`}
-            onClick={() => setStatusFilter('pending')}
-          >
-            Pending
-          </button>
-          <button 
-            className={`filter-btn ${statusFilter === 'accepted' ? 'active' : ''}`}
-            onClick={() => setStatusFilter('accepted')}
-          >
-            Accepted
-          </button>
-          <button 
-            className={`filter-btn ${statusFilter === 'preparing' ? 'active' : ''}`}
-            onClick={() => setStatusFilter('preparing')}
-          >
-            Preparing
-          </button>
-          <button 
-            className={`filter-btn ${statusFilter === 'delivering' ? 'active' : ''}`}
-            onClick={() => setStatusFilter('delivering')}
-          >
-            Delivering
-          </button>
-          <button 
-            className={`filter-btn ${statusFilter === 'delivered' ? 'active' : ''}`}
-            onClick={() => setStatusFilter('delivered')}
-          >
-            Delivered
-          </button>
+          {['all', 'pending', 'accepted', 'preparing', 'ready', 'delivered'].map(status => (
+            <button
+              key={status}
+              className={'filter-btn ' + (statusFilter === status ? 'active' : '')}
+              onClick={() => setStatusFilter(status)}
+            >
+              {status === 'all' ? 'All' : status.charAt(0).toUpperCase() + status.slice(1)}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Orders Table */}
       <div className="monitoring-table">
-        <table>
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Restaurant</th>
-              <th>Passenger</th>
-              <th>Train</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Date & Time</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredOrders.length > 0 ? (
-              filteredOrders.map((order) => (
-                <tr key={order.id}>
-                  <td className="order-id">{order.orderId}</td>
-                  <td>{order.restaurant}</td>
-                  <td>{order.passenger}</td>
-                  <td>{order.train}</td>
-                  <td>₹{order.amount}</td>
-                  <td>
-                    <span className={`status-badge ${order.status}`}>
-                      {order.status}
-                    </span>
-                  </td>
-                  <td>{order.date}</td>
-                  <td>
-                    <button className="btn-view">View</button>
-                  </td>
-                </tr>
-              ))
-            ) : (
+        {loading ? (
+          <div className="loading">Loading orders...</div>
+        ) : (
+          <table>
+            <thead>
               <tr>
-                <td colSpan="8" className="no-data">No orders found</td>
+                <th>Order ID</th>
+                <th>Restaurant</th>
+                <th>Passenger</th>
+                <th>Train</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date & Time</th>
               </tr>
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {filteredOrders.length > 0 ? (
+                filteredOrders.map((order) => (
+                  <tr key={order.id}>
+                    <td className="order-id">#{order.id?.slice(-6)}</td>
+                    <td>{order.restaurantName || 'Unknown'}</td>
+                    <td>{order.passengerName || 'Guest'}</td>
+                    <td>{order.trainNumber || 'N/A'}</td>
+                    <td>\u20B9{(order.totalAmount || 0).toLocaleString()}</td>
+                    <td>
+                      <span className={'status-badge ' + order.status}>
+                        {order.status}
+                      </span>
+                    </td>
+                    <td>{new Date(order.createdAt).toLocaleString()}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="7" className="no-data">No orders found</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        )}
       </div>
     </div>
   );

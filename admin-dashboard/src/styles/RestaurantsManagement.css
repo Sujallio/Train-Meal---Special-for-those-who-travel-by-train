@@ -1,269 +1,45 @@
-.restaurants-management {
-  padding: 2rem;
-}
+﻿/* RestaurantsManagement.css - Modern Teal Theme */
+.restaurants-management { padding: 2rem; background: #F1F5F9; min-height: 100vh; }
 
-.management-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-}
+.restaurants-management .management-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+.restaurants-management .management-header h1 { font-size: 2rem; color: #0F172A; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.restaurants-management .btn-add { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.5rem; background: #0D9488; color: white; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 0.9rem; transition: all 0.3s; }
+.restaurants-management .btn-add:hover { background: #0F766E; transform: translateY(-1px); box-shadow: 0 4px 15px rgba(13,148,136,0.3); }
 
-.management-header h1 {
-  font-size: 2rem;
-  color: #2d3436;
-}
+.restaurants-management .management-controls { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 2rem; }
+.restaurants-management .filter-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.restaurants-management .search-input { flex: 1; min-width: 250px; padding: 0.75rem 1.25rem; padding-left: 2.75rem; border: 1px solid #E2E8F0; border-radius: 12px; font-size: 0.9rem; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394A3B8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 10-1.397 1.398h-.001l3.85 3.85a1 1 0 001.415-1.414l-3.85-3.85zm-5.242.156a5 5 0 110-10 5 5 0 010 10z'/%3E%3C/svg%3E") no-repeat 1rem center; transition: all 0.2s; }
+.restaurants-management .search-input:focus { outline: none; border-color: #0D9488; box-shadow: 0 0 0 3px rgba(13,148,136,0.1); }
+.restaurants-management .filter-btn { padding: 0.6rem 1.25rem; border: 1px solid #E2E8F0; background: white; border-radius: 10px; cursor: pointer; font-weight: 600; color: #64748B; transition: all 0.2s; font-size: 0.85rem; }
+.restaurants-management .filter-btn:hover { border-color: #99F6E4; color: #0D9488; background: #F0FDFA; }
+.restaurants-management .filter-btn.active { background: #0D9488; color: white; border-color: #0D9488; }
 
-.btn-add {
-  padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: all 0.2s;
-}
+.restaurants-management .management-table { background: white; border-radius: 16px; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.04); overflow-x: auto; }
+.restaurants-management .management-table table { width: 100%; min-width: 700px; border-collapse: collapse; }
+.restaurants-management .management-table thead { background: #F8FAFC; }
+.restaurants-management .management-table th { padding: 0.85rem 1.25rem; text-align: left; color: #64748B; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #E2E8F0; }
+.restaurants-management .management-table td { padding: 0.85rem 1.25rem; border-bottom: 1px solid #F1F5F9; font-size: 0.9rem; color: #0F172A; }
+.restaurants-management .management-table tbody tr:hover { background: #F0FDFA; }
+.restaurants-management .restaurant-name { font-weight: 700; color: #0D9488; }
+.orders-count { text-align: center; }
+.rating { color: #F59E0B; font-weight: 700; }
 
-.btn-add:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(42, 82, 152, 0.4);
-}
+.restaurants-management .management-table td.actions { display: flex; gap: 0.5rem; align-items: center; }
+.restaurants-management .action-btn { padding: 0.4rem 0.85rem; border: 1px solid #E2E8F0; background: white; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s; }
+.restaurants-management .action-btn:hover { transform: translateY(-1px); }
+.restaurants-management .action-btn.view { color: #0D9488; border-color: #99F6E4; }
+.restaurants-management .action-btn.view:hover { background: #F0FDFA; }
+.restaurants-management .action-btn.edit { color: #2563EB; border-color: #93C5FD; }
+.restaurants-management .action-btn.edit:hover { background: #EFF6FF; }
+.restaurants-management .action-btn.approve { color: #059669; border-color: #6EE7B7; }
+.restaurants-management .action-btn.approve:hover { background: #ECFDF5; }
+.restaurants-management .action-btn.suspend { color: #D97706; border-color: #FCD34D; }
+.restaurants-management .action-btn.suspend:hover { background: #FFFBEB; }
 
-.management-controls {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-}
+.restaurants-management .management-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.restaurants-management .stat-box { background: white; padding: 1.25rem; border-radius: 14px; text-align: center; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.3s; }
+.restaurants-management .stat-box:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); border-color: #99F6E4; }
+.restaurants-management .stat-box h3 { font-size: 0.8rem; color: #64748B; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.5rem; }
+.restaurants-management .stat-box p { font-size: 1.6rem; font-weight: 800; color: #0D9488; margin: 0; }
 
-.search-input {
-  flex: 1;
-  min-width: 250px;
-  padding: 0.75rem 1rem;
-  border: 2px solid #ecf0f1;
-  border-radius: 8px;
-  font-size: 1rem;
-  transition: border-color 0.2s;
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: #2a5298;
-}
-
-.filter-buttons {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  padding: 0.75rem 1.5rem;
-  background: white;
-  border: 2px solid #ecf0f1;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  color: #636e72;
-  transition: all 0.2s;
-}
-
-.filter-btn:hover {
-  border-color: #2a5298;
-  color: #2a5298;
-}
-
-.filter-btn.active {
-  background: #2a5298;
-  color: white;
-  border-color: #2a5298;
-}
-
-.management-table {
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  overflow-x: auto;
-  margin-bottom: 2rem;
-}
-
-.management-table table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 700px;
-}
-
-.management-table thead {
-  background: #f5f7fa;
-}
-
-.management-table th {
-  padding: 1rem;
-  text-align: left;
-  font-weight: 600;
-  color: #636e72;
-  border-bottom: 2px solid #ecf0f1;
-}
-
-.management-table td {
-  padding: 1rem;
-  border-bottom: 1px solid #ecf0f1;
-  color: #2d3436;
-}
-
-.management-table tbody tr:hover {
-  background: #f9f9f9;
-}
-
-.restaurant-name {
-  font-weight: 600;
-  color: #2a5298;
-}
-
-.orders-count {
-  text-align: center;
-}
-
-.rating {
-  color: #f39c12;
-  font-weight: 600;
-}
-
-.actions {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.action-btn {
-  background: #f5f7fa;
-  border: 2px solid #ecf0f1;
-  border-radius: 6px;
-  padding: 0.5rem 0.75rem;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: all 0.2s;
-  font-weight: 600;
-}
-
-.action-btn:hover {
-  transform: scale(1.1);
-  border-color: #2a5298;
-  color: #2a5298;
-}
-
-.action-btn.view {
-  color: #3498db;
-}
-
-.action-btn.edit {
-  color: #f39c12;
-}
-
-.action-btn.approve {
-  color: #27ae60;
-}
-
-.action-btn.suspend {
-  color: #e74c3c;
-}
-
-.no-data {
-  text-align: center;
-  padding: 2rem;
-  color: #95a5a6;
-}
-
-.management-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-}
-
-.stat-box {
-  background: white;
-  padding: 1.5rem;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-
-.stat-box h3 {
-  font-size: 0.95rem;
-  color: #636e72;
-  margin-bottom: 1rem;
-  font-weight: 600;
-}
-
-.stat-box p {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #2a5298;
-  margin: 0;
-}
-
-.status-badge {
-  display: inline-block;
-  padding: 0.35rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-
-.status-badge.verified {
-  background: #d1e7dd;
-  color: #0f5132;
-}
-
-.status-badge.pending {
-  background: #fff3cd;
-  color: #856404;
-}
-
-.status-badge.suspended {
-  background: #f8d7da;
-  color: #842029;
-}
-
-@media (max-width: 1024px) {
-  .management-controls {
-    flex-direction: column;
-  }
-
-  .search-input {
-    width: 100%;
-  }
-}
-
-@media (max-width: 768px) {
-  .management-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .management-table table {
-    font-size: 0.9rem;
-  }
-
-  .management-table th,
-  .management-table td {
-    padding: 0.75rem;
-  }
-
-  .actions {
-    gap: 0.25rem;
-  }
-
-  .action-btn {
-    padding: 0.4rem 0.6rem;
-    font-size: 0.9rem;
-  }
-
-  .management-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+@media (max-width: 768px) { .restaurants-management { padding: 1rem; } .restaurants-management .management-header h1 { font-size: 1.5rem; } .restaurants-management .management-controls { flex-direction: column; } }
